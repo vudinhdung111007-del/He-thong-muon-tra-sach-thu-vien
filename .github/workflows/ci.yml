@@ -1,0 +1,67 @@
+# Mỗi lần push hoặc mở pull request: kiểm tra code, chạy toàn bộ test, rồi dựng thử image Docker.
+name: ci
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"] # bản cũ nhất README nhận, và bản dùng trong Dockerfile
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: chi-dung-trong-ci
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping --host=127.0.0.1 --password=chi-dung-trong-ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      TEST_MYSQL_URL: mysql+pymysql://root:chi-dung-trong-ci@127.0.0.1:3306/thu_vien_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Cài thư viện
+        run: pip install -r requirements-dev.txt
+      - name: Phân tích tĩnh
+        run: |
+          ruff check .
+          ruff format --check .
+          mypy
+      - name: Quét thư viện có lỗ hổng đã công bố
+        run: pipx run pip-audit --requirement requirements.txt --no-deps --disable-pip
+      - name: Test trên SQLite, MySQL và trình duyệt
+        run: pytest --cov --junitxml=ket-qua-test.xml
+      - name: Giữ lại kết quả test
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ket-qua-test-python-${{ matrix.python-version }}
+          path: ket-qua-test.xml
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      THUVIEN_DB_PASSWORD: chi-dung-trong-ci
+      THUVIEN_SECRET_KEY: chi-dung-trong-ci
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dựng image, chạy cùng MySQL, chờ cả hai báo khỏe
+        run: docker compose up --build --wait --wait-timeout 180
+      - name: Mở thử trang tra cứu
+        run: curl --fail --silent --show-error "http://127.0.0.1:8000/api/v1/titles?by=course&q=PTTK"
+      - name: Log, để tìm lỗi khi bước trên đỏ
+        if: failure()
+        run: docker compose logs

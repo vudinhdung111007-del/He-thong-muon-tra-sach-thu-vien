@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Làm thủ tục cho mượn • Thư viện</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/lend.js"></script>
+</head>
+<body>
+  <header><h1>Làm thủ tục cho mượn • Quầy phòng 104 nhà A4</h1></header>
+  <nav aria-label="Các trang"></nav>
+  <main>
+    <div id="result" role="status"></div>
+    <form id="find-reader" class="row">
+      <label for="reader-code">Mã bạn đọc</label>
+      <input id="reader-code" type="text" class="code" autocomplete="off" spellcheck="false" maxlength="20" required autofocus>
+      <button type="submit">Kiểm tra</button>
+      <div id="reader-message" role="alert"></div>
+      <p id="reader-summary" role="status"></p>
+    </form>
+
+    <div id="desk" hidden>
+      <p id="held"></p>
+      <div id="counts" class="row"></div>
+
+      <form id="add-copy" class="row">
+        <label for="copy-no">Số ĐKCB</label>
+        <input id="copy-no" type="text" class="code" autocomplete="off" spellcheck="false" maxlength="20" required>
+        <button type="submit">Thêm</button>
+        <div id="copy-message" role="alert"></div>
+      </form>
+
+      <p id="by-request" class="hint"></p>
+      <table id="basket" hidden>
+        <thead>
+          <tr><th>Số ĐKCB</th><th>Nhan đề</th><th>Loại</th><th>Hạn trả</th><th><span class="unseen">Bỏ khỏi danh sách</span></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div id="confirm" class="row ends" hidden>
+        <p id="reminder" class="hint"></p>
+        <button id="lend" type="button" class="main"></button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

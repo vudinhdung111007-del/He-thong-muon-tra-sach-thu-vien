@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vào kho tìm tài liệu • Thư viện</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/queue.js"></script>
+</head>
+<body>
+  <header><h1>Vào kho tìm tài liệu • Quầy phòng 104 nhà A4</h1></header>
+  <nav aria-label="Các trang"></nav>
+  <main>
+    <div id="message" role="alert"></div>
+    <section id="waiting" aria-labelledby="waiting-title">
+      <h2 id="waiting-title" tabindex="-1"></h2>
+      <div></div>
+    </section>
+    <section id="ready" aria-labelledby="ready-title">
+      <h2 id="ready-title"></h2>
+      <div></div>
+    </section>
+
+    <dialog id="ask" aria-labelledby="question">
+      <form method="dialog">
+        <p id="question"></p>
+        <div class="row ends">
+          <button value="yes">Hủy phiếu</button>
+          <button value="" class="main" autofocus>Giữ lại phiếu</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

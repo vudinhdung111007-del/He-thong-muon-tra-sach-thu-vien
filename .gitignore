@@ -1,0 +1,12 @@
+.venv/
+.env
+*.db
+*.db-journal
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+ket-qua-test.xml

@@ -1,0 +1,6 @@
+# Chỉ đưa vào image những thứ website cần. Quan trọng nhất là .env, vì trong đó có mật khẩu.
+*
+!app
+!csdl
+!requirements.txt
+**/__pycache__

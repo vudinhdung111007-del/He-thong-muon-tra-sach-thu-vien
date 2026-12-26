@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trả tài liệu • Thư viện</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/return.js"></script>
+</head>
+<body>
+  <header><h1>Trả tài liệu • Quầy phòng 104 nhà A4</h1></header>
+  <nav aria-label="Các trang"></nav>
+  <main>
+    <form id="find-loan" class="row">
+      <label for="copy-no">Số ĐKCB</label>
+      <input id="copy-no" type="text" class="code" autocomplete="off" spellcheck="false" maxlength="20" required autofocus>
+      <button type="submit">Tìm</button>
+      <div id="message" role="alert"></div>
+    </form>
+
+    <div id="loan" hidden>
+      <dl>
+        <dt>Nhan đề</dt><dd id="title"></dd>
+        <dt>Bạn đọc</dt><dd id="reader"></dd>
+        <dt>Ngày mượn</dt><dd id="borrowed-on"></dd>
+        <dt>Hạn trả</dt><dd id="due-on"></dd>
+      </dl>
+      <p class="note warning">Kiểm tra tài liệu trước. Hư hỏng thì chưa xác nhận, xử lý theo QT.05.TV.DV.</p>
+      <div class="row ends">
+        <span></span>
+        <button id="take-back" type="button" class="main">Xác nhận nhận trả</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

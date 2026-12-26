@@ -1,0 +1,142 @@
+/* Màu và bố cục theo WF-1 đến WF-4. */
+:root {
+  --ink: #111827;
+  --grey: #4b5563;
+  --line: #d1d5db;
+  --frame: #9ca3af;
+  --blue: #1f4e79;
+  --pale: #e8eef6;
+  --button: #d6e4f3;
+  --bar: #8fb4dc;
+  --orange: #9a3f06;
+  --orange-pale: #fdf1e3;
+  --green: #24632f;
+  --green-pale: #eaf6ec;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+p, dl, dd { margin: 0; }
+
+body {
+  max-width: 62rem;
+  margin: 1.5rem auto;
+  border: 1px solid var(--frame);
+  color: var(--ink);
+  background: #fff;
+  font: 1rem/1.5 "Segoe UI", system-ui, Arial, sans-serif;
+}
+body.narrow { max-width: 28rem; }
+
+header { background: var(--pale); border-bottom: 1px solid var(--frame); text-align: center; }
+h1 { margin: 0; padding: 0.6rem; font-size: 1.1rem; }
+
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.4rem; padding: 0.6rem 1.2rem; border-bottom: 1px solid var(--line); }
+nav [aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
+#who { margin-left: auto; color: var(--grey); }
+a { color: var(--blue); }
+.hint { color: var(--grey); }
+.hint { margin: 0; font-size: 0.93rem; }
+.hint:empty { display: none; }
+
+main { padding: 1.1rem 1.2rem; overflow-x: auto; }
+main > * + *, #desk > * + *, #loan > * + * { margin-top: 1rem; }
+main > [role]:empty:first-child + * { margin-top: 0; }
+[role="alert"]:empty { display: none; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
+.row > .note, #reader-summary { flex: 1 1 22rem; }
+.ends { justify-content: space-between; }
+.stack { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 0.9rem 1.1rem; }
+.stack label { padding-top: 0.4rem; }
+.stack input { width: 100%; }
+.stack .hint { margin-top: 0.35rem; }
+.stack button { grid-column: 2; justify-self: end; }
+
+input { padding: 0.4rem 0.6rem; border: 1px solid #6b7280; border-radius: 0; color: inherit; background: #fff; font: inherit; }
+input.code { width: 10rem; text-transform: uppercase; }
+input[type="checkbox"] { margin: 0 0.4rem 0 0; }
+input:disabled { background: #f3f4f6; }
+[aria-invalid] { border: 2px solid var(--orange); color: var(--orange); }
+
+button, a.button { padding: 0.35rem 0.95rem; border: 1px solid var(--blue); border-radius: 0.5rem; color: var(--ink); background: var(--button); font: inherit; cursor: pointer; }
+button:hover, a.button:hover { background: #c3d7ec; }
+button.main, a.main { border-width: 2px; font-weight: 600; }
+a.button { text-decoration: none; }
+button:disabled { opacity: 0.55; cursor: default; }
+button.link { padding: 0; border: 0; color: var(--blue); background: none; text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.note { padding: 0.5rem 0.8rem; border: 1px solid; border-radius: 0.5rem; }
+.warning { color: var(--orange); background: var(--orange-pale); }
+.success { color: var(--green); background: var(--green-pale); }
+.wrong { color: var(--orange); font-size: 0.93rem; }
+
+.count { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+progress { width: 5.2rem; height: 1.05rem; border: 1px solid #6b7280; background: #fff; appearance: none; }
+progress::-webkit-progress-bar { background: #fff; }
+progress::-webkit-progress-value { background: var(--bar); }
+progress::-moz-progress-bar { background: var(--bar); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.5rem 0.6rem 0.5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+td:last-child, th:last-child { padding-right: 0; text-align: right; }
+td label { display: block; margin-top: 0.3rem; }
+#basket .hint { margin-left: 0.5rem; }
+
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.4rem; }
+dt { color: var(--grey); }
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Tra cứu và phiếu yêu cầu (WF-3, WF-4) */
+h2 { margin: 0; font-size: 1.05rem; }
+ul { margin: 0; padding: 0; list-style: none; }
+select { padding: 0.4rem 0.6rem; border: 1px solid #6b7280; border-radius: 0; color: inherit; background: #fff; font: inherit; }
+#q { flex: 1 1 14rem; }
+.title.open .name { font-weight: 600; }
+.title.open td, .opened td { border-bottom: 0; }
+.opened td { padding: 0 0 0.8rem; text-align: left; }
+.inset { margin-left: 1rem; padding: 0.7rem 1rem; border: 1px solid var(--line); background: #f7f9fc; }
+.inset > * + * { margin-top: 0.4rem; }
+.inset li { display: grid; grid-template-columns: 7.5rem 1fr auto; align-items: center; gap: 0.9rem; min-height: 2.5rem; }
+.panel { padding: 0.9rem 1rem; border: 2px solid var(--blue); border-radius: 0.5rem; background: #f2f6fb; }
+.panel > * + * { margin-top: 0.6rem; }
+#draft-items li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; padding: 0.4rem 0; border-top: 1px solid var(--line); }
+#draft-items li > span { flex: 1 1 20rem; }
+#draft-items .wrong { flex: 1 1 100%; }
+
+.request { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.request > * + * { margin-top: 0.4rem; }
+.request.row > * { margin-top: 0; }
+.request td { border-bottom: 0; }
+.request td:first-child { width: 7.5rem; }
+.request.cancelled table, .request.closed table, .state { color: var(--grey); }
+.ready .state { color: var(--green); }
+#waiting h2, #ready h2 { color: var(--blue); }
+h3 { margin: 0; font-size: 1rem; font-weight: 400; }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; }
+#waiting th, #waiting td { text-align: left; }
+#waiting table .actions { justify-content: flex-start; }
+dialog { max-width: 30rem; padding: 1.2rem; border: 1px solid var(--frame); border-radius: 0.5rem; color: inherit; }
+dialog::backdrop { background: rgb(17 24 39 / 40%); }
+dialog .row { margin-top: 1rem; }
+
+/* Màn hình điện thoại */
+@media (max-width: 36rem) {
+  .inset li { grid-template-columns: 1fr auto; gap: 0 0.9rem; padding: 0.3rem 0; }
+  .inset li > :nth-child(2) { grid-row: 2; }
+  .inset li > button { grid-row: 1 / 3; grid-column: 2; }
+
+  /* Danh sách đang ghi mượn: mỗi cuốn hai dòng, loại và hạn trả nằm dưới số ĐKCB và nhan đề. */
+  #basket thead { display: none; }
+  #basket tr { display: grid; grid-template-columns: 5.5rem 1fr auto; align-items: baseline; gap: 0.2rem 0.9rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  #basket td { padding: 0; border: 0; }
+  #basket td:nth-child(n + 3) { grid-row: 2; color: var(--grey); }
+  #basket td:nth-child(4)::before { content: "Hạn trả "; }
+  #basket td:last-child { grid-row: 1 / 3; grid-column: 3; }
+}
+@media (max-width: 52rem) {
+  .columns { grid-template-columns: 1fr; }
+  #days-off { margin-top: 1.4rem; padding: 1.4rem 0 0; border: 0; border-top: 1px solid var(--line); }
+}

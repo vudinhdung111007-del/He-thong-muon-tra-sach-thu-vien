@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tra cứu tài liệu • Thư viện</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/search.js"></script>
+</head>
+<body>
+  <header><h1>Tra cứu tài liệu • Thư viện</h1></header>
+  <nav aria-label="Các trang"></nav>
+  <main>
+    <form id="find" class="row" action="/search">
+      <label for="by">Tìm theo</label>
+      <select id="by" name="by">
+        <option value="name">Nhan đề</option>
+        <option value="author">Tác giả</option>
+        <option value="keyword">Từ khóa</option>
+        <option value="course">Mã học phần</option>
+        <option value="isbn">ISBN</option>
+        <option value="ddc">Kí hiệu phân loại (DDC)</option>
+      </select>
+      <input id="q" name="q" type="text" aria-label="Từ cần tìm" autocomplete="off" spellcheck="false" maxlength="120" required autofocus>
+      <button type="submit">Tìm</button>
+      <p id="count" class="hint" role="status">Gõ hoa hay thường, có dấu hay không dấu đều được.</p>
+    </form>
+    <div id="message" role="alert"></div>
+
+    <table id="titles" hidden>
+      <thead>
+        <tr><th>Nhan đề, tác giả</th><th>Loại</th><th>Sẵn sàng</th><th><span class="unseen">Xem từng bản</span></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <section id="draft" class="panel" aria-labelledby="draft-title" hidden>
+      <h2 id="draft-title"></h2>
+      <p id="draft-reader">Chưa đăng nhập. Bấm Gửi phiếu thì trang mời đăng nhập, phiếu đang soạn vẫn còn.</p>
+      <ul id="draft-items"></ul>
+      <div id="draft-message" role="alert"></div>
+      <div class="row ends">
+        <p class="hint">Thông tin điền sẵn, không phải chép tay. Nhận tài liệu ở phòng 104 nhà A4.</p>
+        <button id="send" type="button" class="main">Gửi phiếu</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

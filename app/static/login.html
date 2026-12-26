@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập • Thư viện</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/login.js"></script>
+</head>
+<body class="narrow">
+  <header><h1>Đăng nhập • Thư viện</h1></header>
+  <main>
+    <div id="message" role="alert"></div>
+    <form id="login" class="stack">
+      <label for="username">Tên đăng nhập</label>
+      <div>
+        <input id="username" type="text" autocomplete="username" aria-describedby="username-hint" required autofocus>
+        <p id="username-hint" class="hint">là mã ghi trên thẻ</p>
+      </div>
+      <label for="password">Mật khẩu</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="main">Đăng nhập</button>
+    </form>
+    <p><a href="/search">Tra cứu tài liệu</a> không cần đăng nhập.</p>
+  </main>
+</body>
+</html>

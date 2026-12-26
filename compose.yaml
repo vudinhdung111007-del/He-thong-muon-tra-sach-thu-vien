@@ -1,0 +1,33 @@
+# Website và MySQL bằng một lệnh: docker compose up --build
+# Trước đó chép .env.example thành .env rồi đặt THUVIEN_DB_PASSWORD và THUVIEN_SECRET_KEY.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: thu_vien
+      MYSQL_USER: thuvien # website dùng tài khoản này, chỉ có quyền trong CSDL thu_vien
+      MYSQL_PASSWORD: ${THUVIEN_DB_PASSWORD:?chưa đặt trong file .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - du-lieu:/var/lib/mysql # tắt hay xóa container thì dữ liệu vẫn còn
+    healthcheck:
+      # Hỏi qua TCP: lúc MySQL còn đang khởi tạo thì chưa mở TCP, nên không bị báo xong sớm.
+      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=thuvien --password=$$MYSQL_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build: .
+    environment:
+      THUVIEN_DATABASE_URL: mysql+pymysql://thuvien:${THUVIEN_DB_PASSWORD}@db:3306/thu_vien
+      THUVIEN_SECRET_KEY: ${THUVIEN_SECRET_KEY:?chưa đặt trong file .env}
+      THUVIEN_TODAY: ${THUVIEN_TODAY:-}
+    ports:
+      - "127.0.0.1:8000:8000" # chỉ máy này mở được
+    depends_on:
+      db:
+        condition: service_healthy # chờ MySQL nhận kết nối rồi mới chạy website
+
+volumes:
+  du-lieu:

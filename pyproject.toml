@@ -1,0 +1,51 @@
+[project]
+name = "muon-tra-thu-vien"
+version = "1.0.0"
+description = "Hệ thống quản lý mượn trả sách thư viện, khâu mượn kèm ghi trả"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168,<0.169",       # REST API, kiểm tra dữ liệu gửi lên, trang /docs
+    "uvicorn>=0.58,<0.59",         # máy chủ web
+    "sqlalchemy>=2.1,<2.2",        # đọc ghi CSDL
+    "pymysql>=1.2,<2",             # nối tới MySQL
+    "cryptography>=51",            # PyMySQL cần khi MySQL 8 dùng caching_sha2_password
+    "itsdangerous>=2.2,<3",        # ký cookie phiên làm việc
+    "pydantic-settings>=2,<3",     # đọc file .env
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9,<10",
+    "pytest-cov>=7,<8",            # độ phủ code
+    "httpx2>=2,<3",                # TestClient gọi API trong test
+    "playwright>=1,<2",            # bấm trên trình duyệt thật
+    "ruff>=0.17,<0.18",            # lỗi hay gặp, cách trình bày code
+    "mypy>=2,<3",                  # kiểm tra kiểu dữ liệu
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+patch = ["subprocess"]  # đo cả website mà tests/test_run.py chạy thành chương trình riêng
+sigterm = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+files = ["app"]
+python_version = "3.11"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "C4", "RET", "PT", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # chữ tiếng Việt và dấu ngoặc kép cong là cố ý
